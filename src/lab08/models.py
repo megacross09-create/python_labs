@@ -71,7 +71,6 @@ def validate_student(rec: dict, *, today: date | str | None = None) -> None:
     if isinstance(gpa, bool) or not isinstance(gpa, (int, float)):
         raise ValueError(f"Поле 'gpa' должно быть числом (int или float), получено: {gpa!r}")
 
-    # Прямая проверка диапазона отсекает и NaN (сравнения с NaN всегда False)
     if not (0 <= gpa <= 5):
         raise ValueError(f"Поле 'gpa' должно быть в диапазоне 0..5, получено: {gpa!r}")
 
