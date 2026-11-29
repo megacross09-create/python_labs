@@ -48,3 +48,32 @@ def students_from_json(path: str | Path) -> list[dict]:
             raise ValueError(f"Ошибка в записи №{i}: {err}") from err
 
     return students
+
+
+if __name__ == "__main__":
+    from src.lab08.models import format_student, make_student
+
+    input_path = Path("data/lab08/students_input.json")
+    output_path = Path("data/lab08/students_output.json")
+    bad_path = Path("data/lab08/students_bad.json")
+
+    print("=== 1. Корректные записи туда-обратно ===")
+    students = students_from_json(input_path)
+    students_to_json(students, output_path)
+    reloaded = students_from_json(output_path)
+    assert reloaded == students
+    for s in reloaded:
+        print(format_student(s))
+    print(f"OK: сохранено в {output_path}, после обратного чтения записи совпали.\n")
+
+    print("=== 2. Запись с неверной датой (students_bad.json) ===")
+    try:
+        students_from_json(bad_path)
+    except ValueError as err:
+        print(f"ValueError: {err}\n")
+
+    print("=== 3. Запись с gpa = 7 ===")
+    try:
+        make_student("Кузнецова Мария Игоревна", "2007-06-12", "БИВТ-26-4", 7)
+    except ValueError as err:
+        print(f"ValueError: {err}")
