@@ -1,5 +1,6 @@
 import csv
 from pathlib import Path
+import os
 
 from src.lab08.models import STUDENT_FIELDS, student_from_dict, student_to_dict
 
@@ -59,7 +60,7 @@ def load_students(path: str | Path) -> list[dict]:
 
 
 def save_students(path: str | Path, students: list[dict]) -> None:
-    """Проверяет список студентов и перезаписывает CSV-файл целиком."""
+    """Проверяет список студентов и безопасно перезаписывает CSV-файл."""
     clean_rows = []
     for i, student in enumerate(students, start=1):
         try:
@@ -69,11 +70,14 @@ def save_students(path: str | Path, students: list[dict]) -> None:
 
     file_path = Path(path)
     file_path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = file_path.with_suffix(file_path.suffix + ".tmp")
 
-    with file_path.open("w", encoding="utf-8", newline="") as f:
+    with tmp_path.open("w", encoding="utf-8", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=HEADER)
         writer.writeheader()
         writer.writerows(clean_rows)
+
+    os.replace(tmp_path, file_path)
 
 
 def add_student(path: str | Path, student: dict) -> None:
@@ -108,7 +112,7 @@ def list_students(path: str | Path, sort_by: str | None = None) -> list[dict]:
 def find_students(path: str | Path, substr: str) -> list[dict]:
     """Ищет всех студентов, у которых substr входит в ФИО без учёта регистра."""
     students = load_students(path)
-    query = substr.lower()
+    query = substr.casefold()
 
     result = []
     for student in students:
