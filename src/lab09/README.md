@@ -55,26 +55,26 @@ fio,birthdate,group,gpa
 
 **Вывод списка без сортировки и с сортировкой по `gpa`:**
 
-![Вывод списка без сортировки](images/lab09/regular_list.png)
+![Вывод списка без сортировки](../../images/lab09/regular_list.png)
 
-![Вывод списка с сортировкой по gpa](images/lab09/list_gpa_sorted.png)
+![Вывод списка с сортировкой по gpa](../../images/lab09/list_gpa_sorted.png)
 
 **Добавление студента:**
 
-![Добавление студента](images/lab09/student_add.png)
+![Добавление студента](../../images/lab09/student_add.png)
 
 **Поиск, обновление и удаление записи:**
 
-![Поиск студента](images/lab09/student_search.png)
+![Поиск студента](../../images/lab09/student_search.png)
 
-![Обновление записи](images/lab09/student_update.png)
+![Обновление записи](../../images/lab09/student_update.png)
 
-![Удаление записи](images/lab09/student_remove.png)
+![Удаление записи](../../images/lab09/student_remove.png)
 
 **Ошибка валидации при неверном `gpa`:**
 
-![Ошибка при неверном gpa](images/lab09/student_invalid.png)
+![Ошибка при неверном gpa](../../images/lab09/student_invalid.png)
 
 **Содержимое `data/lab09/students.csv`:**
 
-![Содержимое students.csv](images/lab09/students_data_csv.png)
+![Содержимое students.csv](../../images/lab09/students_data_csv.png)

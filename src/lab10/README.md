@@ -41,7 +41,7 @@ is_balanced('') -> True
 is_balanced('f(x) = [a + {b}]') -> True
 ```
 
-![Работа structures.py](../images/lab10/structures.png)
+![Работа structures.py](../../images/lab10/structures.png)
 
 ### `src/lab10/linked_list.py`
 
@@ -62,7 +62,7 @@ PS> py -m src.lab10.linked_list
 После ll_reverse: [4] -> [3] -> [2] -> [1] -> [0] -> None | to_list: [4, 3, 2, 1, 0]
 ```
 
-![Работа linked_list.py](../images/lab10/linked_list.png)
+![Работа linked_list.py](../../images/lab10/linked_list.png)
 
 ---
 
@@ -77,9 +77,9 @@ PS> py -m src.lab10.linked_list
 | `prepend: insert(0) vs ll_prepend` | 10 000 | 0.019569 | 0.002037 | 9.6x |
 | `prepend: insert(0) vs ll_prepend` | 100 000 | 1.159448 | 0.014438 | 80.3x |
 
-![Таблица бенчмарка в консоли](../images/lab10/bench.png)
+![Таблица бенчмарка в консоли](../../images/lab10/bench.png)
 
-![Файл data/lab10/bench.csv](../images/lab10/bench_in_data.png)
+![Файл data/lab10/bench.csv](../../images/lab10/bench_in_data.png)
 
 ### Выводы по бенчмаркам
 
