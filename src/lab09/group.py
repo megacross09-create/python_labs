@@ -116,7 +116,7 @@ def find_students(path: str | Path, substr: str) -> list[dict]:
 
     result = []
     for student in students:
-        if query in student["fio"].lower():
+        if query in student["fio"].casefold():
             result.append(student)
 
     return result
